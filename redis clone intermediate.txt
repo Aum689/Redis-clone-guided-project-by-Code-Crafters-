@@ -1,0 +1,29 @@
+redis clone intermediate
+
+
+> SET name John
+OK
+> GET name
+John
+> INCR counter
+1
+> INCR counter
+2
+> MULTI
+OK
+> SET age 30
+QUEUED
+> INCR counter
+QUEUED
+> EXEC
+OK
+3
+> LPUSH mylist apple
+1
+> RPUSH mylist banana
+2
+> LPOP mylist
+apple
+> RPOP mylist
+banana
+> QUIT
